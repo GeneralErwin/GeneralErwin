@@ -1,0 +1,77 @@
+<svg viewBox="0 0 850 420" width="850" height="420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffb000" />
+      <stop offset="100%" stop-color="#ffd700" />
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffb000" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffb000" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffb000" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Window frame -->
+  <rect x="2" y="2" width="846" height="416" rx="14" fill="#0b0b0d" stroke="#ffb000" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="2" y="2" width="846" height="44" rx="14" fill="#141108" />
+  <line x1="2" y1="46" x2="848" y2="46" stroke="#3b2b00" stroke-width="1.5" />
+  <circle cx="28" cy="24" r="6" fill="#ff5f56" />
+  <circle cx="48" cy="24" r="6" fill="#ffbd2e" filter="url(#glow)" />
+  <circle cx="68" cy="24" r="6" fill="#27c93f" />
+  <text x="425" y="29" fill="#ffb000" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="1">
+    erwin@archlinux: ~/root — zsh (GeneralErwin)
+  </text>
+  <text x="822" y="29" fill="#ffd700" font-family="monospace" font-size="12" text-anchor="end">[ONLINE]</text>
+
+  <!-- Prompt line -->
+  <text x="26" y="78" fill="#ffb000" font-family="monospace" font-size="14" font-weight="bold">┌──(erwin㉿arch)-[~/sys]</text>
+  <text x="26" y="100" fill="#ffb000" font-family="monospace" font-size="14" font-weight="bold">└─$ <tspan fill="#ffffff" font-weight="normal">./fetch_profile.sh --verbose --gold</tspan></text>
+
+  <!-- Arch ASCII block -->
+  <g fill="url(#amberGrad)" font-family="monospace" font-size="13" filter="url(#glow)">
+    <text x="72" y="155" text-anchor="middle">       /\       </text>
+    <text x="72" y="172" text-anchor="middle">      /  \      </text>
+    <text x="72" y="189" text-anchor="middle">     /\   \     </text>
+    <text x="72" y="206" text-anchor="middle">    /      \    </text>
+    <text x="72" y="223" text-anchor="middle">   /   ,,   \   </text>
+    <text x="72" y="240" text-anchor="middle">  /   |  |  -\  </text>
+    <text x="72" y="257" text-anchor="middle"> /_-''    ''-_\ </text>
+    <text x="72" y="285" font-size="12" font-weight="bold" text-anchor="middle">ARCH // BTW</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="175" y1="125" x2="175" y2="330" stroke="#332600" stroke-width="1.5" />
+
+  <!-- Info lines -->
+  <g font-family="monospace" font-size="14">
+    <text x="200" y="145" fill="#ffd000" font-weight="bold">USER     :: <tspan fill="#f4f4f5" font-weight="normal">Erwin (GeneralErwin)</tspan></text>
+    <text x="200" y="173" fill="#ffd000" font-weight="bold">OS       :: <tspan fill="#d4d4d8" font-weight="normal">Arch Linux x86_64</tspan></text>
+    <text x="200" y="201" fill="#ffd000" font-weight="bold">ROLES    :: <tspan fill="#d4d4d8" font-weight="normal">Systems Dev | Pentester | Modder | Web &amp; Bot Dev</tspan></text>
+    <text x="200" y="229" fill="#ffd000" font-weight="bold">LOW-LVL  :: <tspan fill="#ffb000">C  C++  Rust  x86_64 ASM</tspan></text>
+    <text x="200" y="257" fill="#ffd000" font-weight="bold">HIGH-LVL :: <tspan fill="#ffb000">Python  TypeScript  JavaScript</tspan></text>
+    <text x="200" y="285" fill="#ffd000" font-weight="bold">DOMAINS  :: <tspan fill="#d4d4d8" font-weight="normal">Reverse Eng, Exploit Dev, Game Mods, Discord Bots</tspan></text>
+    <text x="200" y="313" fill="#ffd000" font-weight="bold">DISCORD  :: <tspan fill="#d4d4d8" font-weight="normal">1229741033265299506</tspan></text>
+  </g>
+
+  <!-- Footer + blinking cursor -->
+  <text x="26" y="372" fill="#ffb000" font-family="monospace" font-size="14" font-weight="bold">
+    └─$ <tspan fill="#ffffff" font-weight="normal">echo "ready to break &amp; build"</tspan>
+  </text>
+  <rect x="330" y="358" width="10" height="17" fill="#ffb000">
+    <animate attributeName="opacity" values="1;1;0;0;1" dur="1.1s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Animated CRT scanline -->
+  <rect x="4" y="48" width="842" height="55" fill="url(#scanGrad)">
+    <animate attributeName="y" from="48" to="365" dur="4.5s" repeatCount="indefinite" />
+  </rect>
+</svg>
