@@ -3,7 +3,7 @@ import {expandedCommandCatalogue} from "./command-expansions.js";
 const term=new window.Terminal({cursorBlink:true,cursorStyle:"bar",fontFamily:'"DM Mono", monospace',fontSize:12,lineHeight:1.55,scrollback:3000,convertEol:true,theme:{background:"#080b10",foreground:"#d8e0e9",cursor:"#a3e635",selectionBackground:"#a3e63535",green:"#a3e635",blue:"#82aaff",cyan:"#89ddff",red:"#f07178",yellow:"#e6c46a"}});
 const fit=new window.FitAddon.FitAddon();term.loadAddon(fit);term.open(document.getElementById("terminal"));
 const shell=createShell(term,{directory:p=>document.getElementById("cwd").textContent=p,status:s=>document.getElementById("status").textContent=s});
-function resize(){try{fit.fit()}catch{}}window.addEventListener("resize",resize);setTimeout(resize,80);
+function resize(){try{fit.fit()}catch{}}window.addEventListener("resize",resize);window.addEventListener("orientationchange",()=>setTimeout(resize,180));setTimeout(resize,80);const mobileForm=document.getElementById("mobile-command"),mobileInput=document.getElementById("mobile-input");mobileForm.addEventListener("submit",e=>{e.preventDefault();const value=mobileInput.value.trim();if(!value)return;mobileInput.value="";shell.external(value);mobileInput.focus()});
 document.getElementById("clear").onclick=()=>{term.clear();shell.prompt();term.focus()};
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{term.focus();shell.external(b.dataset.cmd)});
 document.getElementById("browse").onclick=()=>{document.getElementById("catalogue").classList.add("open");document.getElementById("catalogue").scrollIntoView({behavior:"smooth"})};
