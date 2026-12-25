@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>time</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-wrap:wrap;gap:20px;align-content:center;justify-content:center;background:var(--bg);color:var(--fg);font:16px ui-monospace,Menlo,monospace;text-align:center}.c{border:2px solid var(--a);border-radius:14px;padding:24px;width:260px}b{display:block;font-size:44px;color:var(--a);margin:10px}p{width:100%}</style>
+<div class="c">mine<b id="me"></b><span id="md"></span></div><div class="c">yours<b id="you"></b><span id="yd"></span></div><p id="diff"></p>
+<script>
+const m=new Date().getMonth(),c=[['#0c1420','#f2f8ff','#a9dcff'],['#1d1a2e','#fff5f8','#ffb7d0'],['#062a30','#fffbea','#ffd166'],['#1f100e','#fff1df','#ffa94d']][m<2||m==11?0:m<5?1:m<8?2:3];
+['bg','fg','a'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,c[i]));
+function tick(){const n=new Date;for(const[id,d,tz]of[['me','md','Asia/Tehran'],['you','yd']]){document.getElementById(id).textContent=n.toLocaleTimeString('en-GB',{timeZone:tz});document.getElementById(d).textContent=n.toLocaleDateString('en-GB',{timeZone:tz,weekday:'long',day:'numeric',month:'short'})}
+const x=210+n.getTimezoneOffset(),a=Math.abs(x);document.getElementById('diff').textContent=x?`I am ${Math.floor(a/60)}h ${a%60}m ${x>0?'ahead of':'behind'} you`:'we share the same time'}
+tick();setInterval(tick,1000)
+</script>

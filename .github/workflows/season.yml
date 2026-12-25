@@ -1,6 +1,6 @@
 name: season
 on:
-  schedule: [{cron: "0 */6 * * *"}]
+  schedule: [{cron: "0 * * * *"}]
   workflow_dispatch:
   push: {paths: ["scripts/**"]}
 permissions: {contents: write}
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/generate.py
+      - run: python scripts/widgets.py
         env: {GITHUB_TOKEN: "${{ github.token }}"}
       - run: |
           git config user.name github-actions[bot]
