@@ -1,0 +1,18 @@
+name: season
+on:
+  schedule: [{cron: "0 */6 * * *"}]
+  workflow_dispatch:
+  push: {paths: ["scripts/**"]}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/generate.py
+        env: {GITHUB_TOKEN: "${{ github.token }}"}
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add README.md assets
+          git diff --cached --quiet || (git commit -m "season refresh" && git push)
