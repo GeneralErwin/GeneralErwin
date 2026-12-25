@@ -8,6 +8,20 @@
 
 <img src="./assets/code.svg?s=winter" width="100%" alt="code">
 
+<img src="./assets/orbit.svg?s=winter" width="100%" alt="orbit">
+
+<img src="./assets/tools.svg?s=winter" width="100%" alt="tools">
+
+<a href="https://generalerwin.github.io/GeneralErwin/clock.html"><img src="./assets/clock.svg?s=winter" width="100%" alt="clock"></a>
+
+<img src="./assets/lines.svg?s=winter" width="49%" alt="lines"> <img src="./assets/letters.svg?s=winter" width="49%" alt="letters">
+
+<img src="./assets/contrib.svg?s=winter" width="100%" alt="contrib">
+
+<img src="./assets/rhythm.svg?s=winter" width="100%" alt="rhythm">
+
+<img src="./assets/stars.svg?s=winter" width="100%" alt="stars">
+
 <table><tr><td width="50%">
 <a href="https://discord.com/users/1229741033265299506"><img src="https://lanyard.cnrad.dev/api/1229741033265299506?bg=0c1420&borderRadius=14px&animated=true" width="100%" alt="Discord"></a>
 </td><td width="50%">
