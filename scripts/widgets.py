@@ -89,11 +89,11 @@ def contributions():
 def constellation():
     try: repos=sorted([r for r in api(f"/users/{USER}/repos?per_page=100") if not r["fork"] and r["name"]!=USER],key=lambda r:r["pushed_at"],reverse=True)[:9]
     except Exception as e: print(e); return
-    pts=[(80+i*92,(70,150,95,185,60,140,200,85,160)[i]) for i in range(len(repos))]
+    pts=[(900*(i+1)//(len(repos)+1),(70,150,95,185,60,140,200,85,160)[i]) for i in range(len(repos))]
     b=card(250)+f'<polyline points="{" ".join(f"{x},{y}" for x,y in pts)}" fill="none" stroke="{acc}" opacity=".35"/>'
     for i,(r,(x,y)) in enumerate(zip(repos,pts)):
         rad=5+min(14,math.log2(r["size"]+2))
-        b+=f'<circle class="s" cx="{x}" cy="{y}" r="{rad:.0f}" fill="{acc}" style="animation-delay:-{i*.4:.1f}s"/>'+T(x,y+rad+20,r["name"][:11],12)
+        b+=f'<circle class="s" cx="{x}" cy="{y}" r="{rad:.0f}" fill="{acc}" style="animation-delay:-{i*.4:.1f}s"/>'+T(x,y+rad+20,r["name"][:18 if len(repos)<6 else 11],12)
     svg("stars",900,250,b,".s{animation:s 3s infinite}@keyframes s{50%{opacity:.4}}")
 for f in (languages,tools,clock,count,contributions,constellation): f()
 def img(n,w="100%"): return f'<img src="./assets/{n}.svg?s={S}" width="{w}" alt="{n}">' if os.path.exists(f"assets/{n}.svg") else ""
